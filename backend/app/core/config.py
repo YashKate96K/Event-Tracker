@@ -4,8 +4,8 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 class Settings(BaseSettings):
     """Application settings loaded from environment variables."""
 
-    DATABASE_URL: str = "postgresql://postgres:postgres@localhost:5432/event_booking"
-    TEST_DATABASE_URL: str = "postgresql://postgres:postgres@localhost:5432/event_booking_test"
+    DATABASE_URL: str = "mysql+pymysql://root:password@localhost:3306/event_booking"
+    TEST_DATABASE_URL: str = "mysql+pymysql://root:password@localhost:3306/event_booking_test"
     JWT_SECRET_KEY: str = "dev-secret-key-change-in-production"
     JWT_ALGORITHM: str = "HS256"
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 60

@@ -19,7 +19,7 @@ from app.models import Booking, Event, User  # noqa: F401
 # Use PostgreSQL TEST_DATABASE_URL if explicitly provided; otherwise use in-memory SQLite
 TEST_DB_URL = os.getenv("TEST_DATABASE_URL", "")
 
-if TEST_DB_URL.startswith("postgresql"):
+if TEST_DB_URL.startswith(("mysql", "postgresql")):
     engine = create_engine(TEST_DB_URL, pool_pre_ping=True)
 else:
     engine = create_engine(

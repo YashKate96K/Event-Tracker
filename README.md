@@ -1,6 +1,6 @@
 # EventPulse — Event Ticket Booking System
 
-A full-stack Event Ticket Booking System built with **FastAPI**, **PostgreSQL**, **SQLAlchemy**, **React (Vite)**, and **Tailwind CSS**, developed using **Test-Driven Development (TDD)**.
+A full-stack Event Ticket Booking System built with **FastAPI**, **MySQL**, **SQLAlchemy**, **React (Vite)**, and **Tailwind CSS**, developed using **Test-Driven Development (TDD)**.
 
 ---
 
@@ -17,7 +17,7 @@ A full-stack Event Ticket Booking System built with **FastAPI**, **PostgreSQL**,
 ## Technology Stack
 
 - **Backend**: Python 3.10+, FastAPI, SQLAlchemy ORM, Pydantic, python-jose (JWT), Passlib (bcrypt)
-- **Database**: PostgreSQL
+- **Database**: MySQL (InnoDB)
 - **Frontend**: React 18, Vite, Tailwind CSS, React Router DOM, Axios, Lucide React
 - **Testing**: Pytest + FastAPI TestClient (backend), Vitest + React Testing Library (frontend)
 
@@ -35,22 +35,22 @@ FastAPI Backend              (Port 8000)
   ├── schemas/      Pydantic request/response validation
   ├── models/       SQLAlchemy ORM models (User, Event, Booking)
   └── core/         Config & JWT/bcrypt security
-        │  psycopg2
+        │  pymysql
         ▼
-PostgreSQL Database          (Port 5432)
+MySQL Database               (Port 3306)
 ```
 
 ---
 
 ## Installation & Setup
 
-### 1. Database Setup (PostgreSQL)
+### 1. Database Setup (MySQL)
 
 Create the application and test databases:
 
 ```powershell
-psql -U postgres -c "CREATE DATABASE event_booking;"
-psql -U postgres -c "CREATE DATABASE event_booking_test;"
+mysql -u root -p -e "CREATE DATABASE IF NOT EXISTS event_booking;"
+mysql -u root -p -e "CREATE DATABASE IF NOT EXISTS event_booking_test;"
 ```
 
 ### 2. Backend Setup
@@ -62,11 +62,11 @@ python -m venv .venv
 Copy-Item .env.example .env
 ```
 
-Update `backend/.env` with your PostgreSQL credentials and a strong `JWT_SECRET_KEY`:
+Update `backend/.env` with your MySQL credentials and a strong `JWT_SECRET_KEY`:
 
 ```env
-DATABASE_URL=postgresql://postgres:YOUR_PASSWORD@localhost:5432/event_booking
-TEST_DATABASE_URL=postgresql://postgres:YOUR_PASSWORD@localhost:5432/event_booking_test
+DATABASE_URL=mysql+pymysql://root:YOUR_PASSWORD@localhost:3306/event_booking
+TEST_DATABASE_URL=mysql+pymysql://root:YOUR_PASSWORD@localhost:3306/event_booking_test
 JWT_SECRET_KEY=your-strong-secret-key
 JWT_ALGORITHM=HS256
 ACCESS_TOKEN_EXPIRE_MINUTES=60
@@ -138,7 +138,7 @@ UPDATE users SET role = 'admin' WHERE email = 'your-admin@example.com';
 cd backend
 .\.venv\Scripts\pytest -v
 ```
-*(Set `TEST_DATABASE_URL` in your environment to run against PostgreSQL `event_booking_test`; otherwise tests run against an isolated in-memory SQLite database.)*
+*(Set `TEST_DATABASE_URL` in your environment to run against MySQL `event_booking_test`; otherwise tests run against an isolated in-memory SQLite database.)*
 
 ### Frontend (Vitest + React Testing Library)
 ```powershell

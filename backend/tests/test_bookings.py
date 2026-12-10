@@ -200,6 +200,7 @@ def test_concurrent_booking_maintains_seat_consistency(
     assert success_count <= 2
     assert success_count >= 1
 
+    db_session.commit()
     db_session.expire_all()
     refreshed = db_session.query(Event).filter(Event.id == event_id).first()
     assert refreshed.available_seats == 5 - (success_count * 2)

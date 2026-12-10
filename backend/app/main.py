@@ -7,7 +7,7 @@ from app.core.config import settings
 from app.db.base import Base
 from app.db.session import engine
 from app.models import Booking, Event, User  # noqa: F401 - register models with Base
-from app.routes import auth, events
+from app.routes import auth, bookings, events
 
 
 @asynccontextmanager
@@ -34,6 +34,7 @@ app.add_middleware(
 
 app.include_router(auth.router)
 app.include_router(events.router)
+app.include_router(bookings.router)
 
 
 @app.get("/health", tags=["Health"])

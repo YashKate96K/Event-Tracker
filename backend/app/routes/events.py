@@ -5,9 +5,10 @@ from sqlalchemy.orm import Session
 
 from app.db.session import get_db
 from app.models.user import User
-from app.routes.dependencies import require_admin
+from app.routes.dependencies import get_current_user, require_admin
+from app.schemas.booking import BookingCreate, BookingResponse
 from app.schemas.event import AddSeatsRequest, EventCreate, EventResponse, EventUpdate
-from app.services import event_service
+from app.services import booking_service, event_service
 
 router = APIRouter(prefix="/api/events", tags=["Events"])
 
@@ -91,3 +92,14 @@ def add_seats(
 ) -> EventResponse:
     """Add additional seats to an event (Admin only)."""
     return event_service.add_seats(db, event_id, payload.seats)
+
+
+@router.post("/{event_id}/book", response_model=BookingResponse, status_code=status.HTTP_201_CREATED)
+def book_event_tickets(
+    event_id: int,
+    payload: BookingCreate,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+) -> BookingResponse:
+    """Book one or more tickets for an upcoming event."""
+    return booking_service.create_booking(db, current_user.id, event_id, payload.quantity)

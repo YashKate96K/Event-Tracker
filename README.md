@@ -150,7 +150,11 @@ npm test
 
 ## Screenshots
 
-*(Add screenshots of the Events Dashboard, Event Details & Booking Modal, My Bookings, and Admin Dashboard after running the app locally.)*
+![Screenshot 1](screenshoots/Screenshot%202026-12-12%20111323.png)
+
+![Screenshot 2](screenshoots/Screenshot%202026-12-12%20111526.png)
+
+![Screenshot 3](screenshoots/Screenshot%202026-12-12%20111719.png)
 
 ---
 
